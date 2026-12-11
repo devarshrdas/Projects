@@ -1,0 +1,16 @@
+[
+{"id":"phys","name":"phys"},
+{"id":"fire","name":"fire"},
+{"id":"ice","name":"ice"},
+{"id":"elec","name":"elec"},
+{"id":"wind","name":"wind"},
+{"id":"psy","name":"psy"},
+{"id":"nuke","name":"nuke"},
+{"id":"bless","name":"bless"},
+{"id":"curse","name":"curse"},
+{"id":"ailment","name":"ailment"},
+{"id":"healing","name":"healing"},
+{"id":"support","name":"support"},
+{"id":"almighty","name":"almighty"},
+{"id":"none","name":"none"}
+]

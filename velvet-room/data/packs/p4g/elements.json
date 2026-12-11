@@ -1,0 +1,15 @@
+[
+{"id":"ail","name":"Ailment"},
+{"id":"alm","name":"Almighty"},
+{"id":"dar","name":"Dark"},
+{"id":"ele","name":"Electric"},
+{"id":"fir","name":"Fire"},
+{"id":"ice","name":"Ice"},
+{"id":"lig","name":"Light"},
+{"id":"pas","name":"Passive"},
+{"id":"phy","name":"Physical"},
+{"id":"rec","name":"Recovery"},
+{"id":"spe","name":"Special"},
+{"id":"sup","name":"Support"},
+{"id":"win","name":"Wind"}
+]

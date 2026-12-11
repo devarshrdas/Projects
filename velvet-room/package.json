@@ -1,0 +1,13 @@
+{
+  "name": "velvet-room-workspace",
+  "version": "0.2.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev:demo": "node scripts/local-demo.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.15",
+    "@electric-sql/pglite-socket": "0.0.20"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "repository": "https://github.com/aqiu384/megaten-fusion-tool",
+  "revision": "d2a17c2d9e8feda7665f60a08880a198e142ed26",
+  "games": [
+    {
+      "game_id": "p3r",
+      "source_dir": "p3r",
+      "edition_prefix": "",
+      "triangle": false,
+      "early_areas": ["Thebel"],
+      "social": {
+        "name": "Kenji Tomochika",
+        "arcana": "Magician",
+        "entry": "Kenji’s first Magician rank starts as part of the April 22 school day. After that, look for him in the second-floor classroom.",
+        "source": "https://aqiu384.github.io/megaten-database/p3r/social-events"
+      }
+    },
+    {
+      "game_id": "p4g",
+      "source_dir": "p4",
+      "edition_prefix": "golden-",
+      "triangle": true,
+      "inherit_base_enemies": true,
+      "arcana_aliases": {"Hang": "Hanged"},
+      "early_areas": ["Yukiko's Castle"],
+      "social": {
+        "name": "Yosuke Hanamura",
+        "arcana": "Magician",
+        "entry": "Yosuke’s Magician Social Link starts automatically on April 16. Rank 1 comes from the story, so you don’t need to schedule a separate hangout to unlock it.",
+        "source": "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/social-links"
+      }
+    },
+    {
+      "game_id": "p5r",
+      "source_dir": "p5",
+      "edition_prefix": "roy-",
+      "triangle": false,
+      "rank_modifiers": true,
+      "early_areas": ["Castle", "Qimranut"],
+      "social": {
+        "name": "Ryuji Sakamoto",
+        "arcana": "Chariot",
+        "entry": "The story opens Ryuji’s Chariot Confidant on April 12. You get Rank 1 during that introduction.",
+        "source": "https://www.dualshockers.com/persona-5-royal-ryuji-confidant-guide/"
+      }
+    }
+  ]
+}

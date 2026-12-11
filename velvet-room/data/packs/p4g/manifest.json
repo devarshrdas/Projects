@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "revision": 1,
+  "game_id": "p4g",
+  "fusion_ruleset": {
+    "level_offset": 1,
+    "level_divisor": 2,
+    "rounding": "floor",
+    "rank_selection": "at_or_above",
+    "exclude_ingredients": true,
+    "clamp_upper": true,
+    "inheritance_mode": "weighted",
+    "default_inheritance_weight": 1,
+    "fuse_two_modifiers": false
+  },
+  "triangle_ruleset": {
+    "level_offset": 5,
+    "level_divisor": 3,
+    "rounding": "floor",
+    "rank_selection": "at_or_above",
+    "exclude_ingredients": true,
+    "clamp_upper": false,
+    "order_by_current_level": true,
+    "use_current_levels_in_formula": false
+  }
+}

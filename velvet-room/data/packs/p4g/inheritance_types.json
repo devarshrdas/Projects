@@ -1,0 +1,13 @@
+[
+{"id":"phys","name":"phys"},
+{"id":"fire","name":"fire"},
+{"id":"ice","name":"ice"},
+{"id":"elec","name":"elec"},
+{"id":"wind","name":"wind"},
+{"id":"light","name":"light"},
+{"id":"dark","name":"dark"},
+{"id":"almighty","name":"almighty"},
+{"id":"ailment","name":"ailment"},
+{"id":"recovery","name":"recovery"},
+{"id":"support","name":"support"}
+]
