@@ -29,7 +29,7 @@ npm ci --prefix frontend
 npm run dev:demo
 ```
 
-Open `http://127.0.0.1:3000` and choose **Quick tools**. Try **Search Personas** with `Jack Frost`, or select **Check weaknesses** and use the same name. The demo creates an in-memory PostgreSQL catalog with pgvector, applies the migrations, and imports the launch packs. It supports typed tools and slash commands locally. Its database resets on restart.
+Open `http://127.0.0.1:3000` and try **Ask Velvet** with “What is Jack Frost weak to?” In Persona 4 Golden, try “What do Izanagi and Pixie fuse into?” **Quick tools** and slash commands are also available. The demo applies the migrations and imports the launch packs into an in-memory PostgreSQL catalog with pgvector. The catalog resets on restart.
 
 ## Supabase development
 

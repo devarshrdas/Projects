@@ -4,7 +4,14 @@ from typing import Annotated, Any, Literal
 from pydantic import BaseModel, Field, JsonValue
 
 from backend.engines.embedding import LOCAL_EMBEDDING_MODEL, lexical_embedding
-from backend.engines.models import EngineModel, GameScope, Ingredient, PersonaMatches, SearchText
+from backend.engines.models import (
+    AffinitySubject,
+    EngineModel,
+    GameScope,
+    Ingredient,
+    PersonaMatches,
+    SearchText,
+)
 from backend.engines.repository import GameRepository
 
 ToolName = Literal["fuse", "reverse", "personas", "affinities", "item", "social_link", "lore"]
@@ -15,7 +22,7 @@ class QueryArgs(EngineModel):
 
 
 class AffinityArgs(QueryArgs):
-    subject_type: Literal["persona", "enemy"] = "persona"
+    subject_type: AffinitySubject = "persona"
 
 
 class FusionArgs(EngineModel):

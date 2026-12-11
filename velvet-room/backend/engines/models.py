@@ -6,6 +6,7 @@ from backend.data_loaders.models import Identifier, NamedRow
 
 SearchText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=250)]
 RecipeKind = Literal["normal", "triangle", "rank_shift", "special"]
+AffinitySubject = Literal["persona", "enemy", "auto"]
 Named = TypeVar("Named", bound=NamedRow)
 
 

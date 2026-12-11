@@ -9,6 +9,7 @@ from backend.database import Database, GameUnavailable
 from backend.engines.fusion import FusionCatalog, FusionEngine, SkillRecord, SpecialRecipe
 from backend.engines.models import (
     AffinityResult,
+    AffinitySubject,
     GameScope,
     GuideEntry,
     GuideResult,
@@ -105,29 +106,32 @@ class GameRepository:
         return FusionEngine(catalog, scope)
 
     def affinities(
-        self, scope: GameScope, query: str, subject_type: str = "persona"
+        self, scope: GameScope, query: str, subject_type: AffinitySubject = "persona"
     ) -> AffinityResult:
-        subjects, affinities, column = (
-            ("personas", "persona_affinities", "persona_id")
-            if subject_type == "persona"
-            else ("enemies", "enemy_affinities", "enemy_id")
-        )
+        catalogs = {
+            "persona": ("personas", "persona_affinities", "persona_id"),
+            "enemy": ("enemies", "enemy_affinities", "enemy_id"),
+        }
+        candidates = catalogs.values() if subject_type == "auto" else (catalogs[subject_type],)
         with self.db.transaction(scope) as db:
             self._require_game(db, scope)
-            subject = self._named(db, subjects, scope.game_id, query)
-            if subject is None:
-                return AffinityResult()
-            results = db.execute(
-                sql.SQL(
-                    "select e.name, a.affinity from velvet.{} a join velvet.elements e "
-                    "on (e.game_id, e.id) = (a.game_id, a.element_id) "
-                    "where a.game_id = %s and a.{} = %s order by e.name"
-                ).format(sql.Identifier(affinities), sql.Identifier(column)),
-                (scope.game_id, subject["id"]),
-            ).fetchall()
-        return AffinityResult(
-            subject=subject["name"], affinities={row["name"]: row["affinity"] for row in results}
-        )
+            for subjects, affinities, column in candidates:
+                subject = self._named(db, subjects, scope.game_id, query)
+                if subject is None:
+                    continue
+                results = db.execute(
+                    sql.SQL(
+                        "select e.name, a.affinity from velvet.{} a join velvet.elements e "
+                        "on (e.game_id, e.id) = (a.game_id, a.element_id) "
+                        "where a.game_id = %s and a.{} = %s order by e.name"
+                    ).format(sql.Identifier(affinities), sql.Identifier(column)),
+                    (scope.game_id, subject["id"]),
+                ).fetchall()
+                return AffinityResult(
+                    subject=subject["name"],
+                    affinities={row["name"]: row["affinity"] for row in results},
+                )
+        return AffinityResult()
 
     def item(self, scope: GameScope, query: str) -> ItemResult | None:
         with self.db.transaction(scope) as db:

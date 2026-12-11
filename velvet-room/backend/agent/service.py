@@ -8,6 +8,7 @@ from typing import Annotated, Any
 
 from pydantic import Field, StringConstraints, ValidationError
 
+from backend.agent.local import local_call
 from backend.agent.tools import ToolRequest, ToolResult, provider_tools, run_tool, validate_call
 from backend.data_loaders.models import EMBEDDING_DIMENSIONS
 from backend.engines.models import EngineModel, GameScope, Progress
@@ -104,22 +105,36 @@ class Companion:
             logger.info("Embedding provider unavailable (%s)", type(exc).__name__)
         return None
 
+    async def _complete(self, message: str, options: dict[str, Any]) -> Any:
+        messages = [
+            {"role": "system", "content": INSTRUCTIONS},
+            {"role": "user", "content": message},
+        ]
+        complete = self.planner or _litellm().acompletion
+        response = await complete(
+            messages=messages, tools=provider_tools(), tool_choice="auto", **options
+        )
+        if not options.get("stream"):
+            return response
+
+        try:
+            chunks = [chunk async for chunk in response]
+        finally:
+            await response.aclose()
+        return _litellm().stream_chunk_builder(chunks, messages=messages)
+
     async def _plan(self, message: str) -> tuple[list[ToolRequest], bool]:
         received_response = False
         for model in self.settings.llm_models:
             try:
-                complete = self.planner or _litellm().acompletion
+                options = self._provider_options(model)
+                is_gemini = model.startswith("gemini/")
+                if is_gemini:
+                    options.update(stream=True, timeout=12, max_tokens=1024)
+                if model.startswith("gemini/gemini-3"):
+                    options["reasoning_effort"] = "low"
                 response = await asyncio.wait_for(
-                    complete(
-                        messages=[
-                            {"role": "system", "content": INSTRUCTIONS},
-                            {"role": "user", "content": message},
-                        ],
-                        tools=provider_tools(),
-                        tool_choice="auto",
-                        **self._provider_options(model),
-                    ),
-                    timeout=10,
+                    self._complete(message, options), timeout=16 if is_gemini else 10
                 )
                 output = response.choices[0].message
                 received_response = True
@@ -141,21 +156,24 @@ class Companion:
 
     async def answer(self, scope: GameScope, message: str) -> ChatResponse:
         command = _command(message)
-        if command is not None:
-            calls = [command]
-        elif message.startswith("/"):
-            calls = []
-        elif not self.settings.llm_models:
-            return ChatResponse(message="Use Quick tools or a slash command to look up game data.")
-        else:
+        calls = [command] if command is not None else []
+        received_response = True
+        if not calls and not message.startswith("/") and self.settings.llm_models:
             calls, received_response = await self._plan(message)
+        if (
+            not calls
+            and not message.startswith("/")
+            and (lookup := local_call(message)) is not None
+        ):
+            calls = [lookup]
+        if not calls:
             if not received_response:
                 return ChatResponse(
-                    message="Chat is temporarily unavailable. Try again or use Quick tools."
+                    message="Chat is temporarily unavailable. Try asking for a fusion or weakness."
                 )
-        if not calls:
             return ChatResponse(
-                message="I couldn’t map that to a game lookup. Try a specific tool or name."
+                message="Try a specific lookup, such as “How do I fuse [Persona]?” or "
+                "“What is [enemy] weak to?”"
             )
         results = [
             await asyncio.to_thread(run_tool, self.repo, scope, call, self._embed) for call in calls
